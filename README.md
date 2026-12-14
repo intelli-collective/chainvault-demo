@@ -60,3 +60,4 @@ Copied from `apps/api/test/fixtures/chainvault/` in
 [ChainOps](https://github.com/intelli-collective/ChainOps). Change the fixture there first, then
 copy it here. This repository holds no secrets.
 
+.
