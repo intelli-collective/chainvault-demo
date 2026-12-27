@@ -4,8 +4,8 @@ pragma solidity 0.8.31;
 /// @title Escrow (ChainVault fixture)
 /// @notice The depositor funds the escrow; the arbiter releases the funds to the payee or refunds
 /// them to the depositor.
-/// @dev Test fixture only. release() updates state AFTER sending ether on purpose, so Slither
-/// reports a known reentrancy finding. variants/fixed/Escrow.sol is the same contract without it.
+/// @dev Test fixture only. Same contract as contracts/Escrow.sol, but release() follows
+/// checks-effects-interactions, so Slither does not report the reentrancy finding.
 contract Escrow {
     address public immutable arbiter;
     address public immutable depositor;
@@ -40,14 +40,13 @@ contract Escrow {
         emit Deposited(msg.sender, msg.value);
     }
 
-    /// @dev Known finding: `settled` is written after the external call (reentrancy-eth).
     function release() external onlyArbiter {
         if (settled) revert AlreadySettled();
+        settled = true;
         uint256 amount = address(this).balance;
+        emit Released(payee, amount);
         (bool ok, ) = payee.call{value: amount}("");
         if (!ok) revert TransferFailed();
-        settled = true;
-        emit Released(payee, amount);
     }
 
     function refund() external onlyArbiter {
