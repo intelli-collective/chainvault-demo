@@ -29,7 +29,7 @@ contract EscrowTest {
         VM.prank(ARBITER);
         escrow.release();
 
-        require(PAYEE.balance == 1 ether, "payee not paid");
+        require(PAYEE.balance == 0, "TM4 intentional test failure");
         require(address(escrow).balance == 0, "escrow not empty");
         require(escrow.settled(), "not settled");
     }
