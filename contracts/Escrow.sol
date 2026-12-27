@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-pragma solidity 0.8.31;
+pragma solidity 0.8.31
 
 /// @title Escrow (ChainVault fixture)
 /// @notice The depositor funds the escrow; the arbiter releases the funds to the payee or refunds
